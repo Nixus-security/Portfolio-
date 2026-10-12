@@ -42,7 +42,20 @@
       "Bash(xargs -r kill -9)",
       "Bash(nohup npm run dev)",
       "Bash(which chromium *)",
-      "Bash(curl -s https://api.github.com/repos/juliusbrussee/caveman)"
+      "Bash(curl -s https://api.github.com/repos/juliusbrussee/caveman)",
+      "Read(//home/antho/.claude/skills/ui-ux-pro-max/**)",
+      "Bash(npm audit *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3401/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3401/profil)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3401/calendrier)",
+      "Bash(lsof -ti:3401 -sTCP:LISTEN)",
+      "Bash(nohup npm run dev -- -p 3401)",
+      "Bash(timeout 30 bash -c 'until curl -sf http://localhost:3401 >/dev/null; do sleep 1; done')",
+      "Bash(npx --yes chromium-cli --help)",
+      "Bash(npm ls *)",
+      "Bash(node -e \"require.resolve\\('playwright'\\)\")",
+      "Bash(find / -maxdepth 6 -iname \"playwright\" -type d)",
+      "Bash(timeout 100 npx playwright install chromium --with-deps)"
     ]
   }
 }
