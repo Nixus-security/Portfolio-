@@ -15,6 +15,11 @@ import {
   SiBurpsuite,
   SiGit,
   SiLinux,
+  SiTensorflow,
+  SiScikitlearn,
+  SiHuggingface,
+  SiPytorch,
+  SiOpencv,
 } from "react-icons/si";
 import { FaBrain } from "react-icons/fa6";
 
@@ -27,7 +32,10 @@ const techIcons: Record<string, IconType[]> = {
   Go: [SiGo],
   "Burp Suite": [SiBurpsuite],
   "Git & Linux": [SiGit, SiLinux],
-  "IA / Prompt": [FaBrain],
+  "Machine Learning": [SiScikitlearn, SiTensorflow],
+  "Deep Learning & NLP": [SiPytorch, SiHuggingface],
+  "Vision par ordinateur": [SiOpencv],
+  "LLM & Agents IA": [FaBrain],
 };
 
 export interface OrbitItem {

@@ -32,6 +32,13 @@ const items = [
     hoverStyles: { bgColor: "#b07ef0", textColor: "#0b0016" },
   },
   {
+    label: "ia & ml",
+    href: "#ia",
+    ariaLabel: "IA et Machine Learning",
+    rotation: -8,
+    hoverStyles: { bgColor: "#9b5de5", textColor: "#0b0016" },
+  },
+  {
     label: "parcours",
     href: "#parcours",
     ariaLabel: "Parcours",

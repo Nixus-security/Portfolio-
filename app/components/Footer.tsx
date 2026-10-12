@@ -4,6 +4,7 @@ import GlitchTag from "./reactbits/GlitchTag";
 const nav = [
   { label: "À propos", href: "#apropos" },
   { label: "Compétences", href: "#competences" },
+  { label: "IA & ML", href: "#ia" },
   { label: "Projets", href: "#projets" },
   { label: "Parcours", href: "#parcours" },
   { label: "Contact", href: "#contact" },

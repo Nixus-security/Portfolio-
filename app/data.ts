@@ -3,7 +3,7 @@ export const profile = {
   firstName: "Anthony",
   lastName: "Nagul",
   role: "Étudiant en Cybersécurité",
-  tagline: "Cybersécurité · Développement Web · Relation client",
+  tagline: "Cybersécurité · IA & Machine Learning",
   location: "Sainte-Foy-lès-Lyon, 69110",
   email: "anthonynag08@gmail.com",
   phone: "06 67 69 09 72",
@@ -11,7 +11,7 @@ export const profile = {
   github: "https://github.com/Nixus-security",
   linkedin: "https://www.linkedin.com/in/anthony-nagul-167767285/",
   cv: "/CV.pdf",
-  bio: "Étudiant en Bachelor Cybersécurité à Ynov Campus Lyon, je recherche un stage en cybersécurité. À l'aise aussi bien en développement web que dans la relation client, j'ai acquis une expérience variée dans la vente, l'accueil et le service — ce qui me permet de m'adapter rapidement à tout type de poste.",
+  bio: "Étudiant en Bachelor Cybersécurité à Ynov Campus Lyon, je recherche un stage en cybersécurité. Passionné d'IA, je conçois des modèles de machine learning (LSTM, XGBoost, FinBERT), des pipelines pilotés par LLM et des outils de vision par ordinateur. À l'aise aussi bien en développement web que dans la relation client, j'ai acquis une expérience variée dans la vente, l'accueil et le service — ce qui me permet de m'adapter rapidement à tout type de poste.",
 };
 
 export type Project = {
@@ -32,10 +32,10 @@ export const projects: Project[] = [
   {
     slug: "brasserie-le-ste-foy",
     title: "Brasserie Le Ste Foy",
-    subtitle: "Site vitrine — restaurant",
+    subtitle: "Site vitrine",
     description:
-      "Site vitrine complet pour une brasserie de cuisine française à Sainte-Foy-lès-Lyon. Réservation en ligne, carte interactive, avis Google & TripAdvisor mis en avant, design sombre et élégant. Conçu et développé de bout en bout.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Réservation"],
+      "Site vitrine d'une brasserie lyonnaise, avec réservation en ligne et carte interactive.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     image: "/projects/brasserie.png",
     accent: "#d12631",
     github: "https://github.com/Nixus-security/Brasserie-Le-Ste-Foy",
@@ -45,10 +45,10 @@ export const projects: Project[] = [
   {
     slug: "klt",
     title: "KLT — Keep Leveling Today",
-    subtitle: "Plateforme sport & nutrition",
+    subtitle: "E-commerce",
     description:
-      "Plateforme de programmes sportifs, nutritionnels et professionnels prêts à l'emploi, conçus pour faire progresser l'utilisateur séance après séance. Catalogue de programmes, espace compte, panier et paiement intégré.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "E-commerce"],
+      "Plateforme de programmes sport et nutrition, avec espace compte et paiement intégré.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     image: "/projects/klt.png",
     accent: "#e11d2a",
     featured: true,
@@ -58,28 +58,54 @@ export const projects: Project[] = [
 
 export const otherProjects = [
   {
-    title: "reco-facial-detection",
-    description: "Détection et reconnaissance faciale en Python (vision par ordinateur).",
-    stack: ["Python", "OpenCV"],
-    github: "https://github.com/Nixus-security/reco-facial-detection",
-  },
-  {
     title: "Fiscali",
-    description: "Outil web autour de la fiscalité / calculs financiers.",
+    description: "Calculs fiscaux en ligne.",
     stack: ["HTML", "CSS", "JS"],
     github: "https://github.com/Nixus-security",
   },
   {
     title: "Local-Chat",
-    description: "Application de chat en local développée en Python.",
+    description: "Chat local en temps réel.",
     stack: ["Python"],
     github: "https://github.com/Nixus-security",
   },
   {
     title: "forum-fitnation",
-    description: "Forum communautaire fitness développé en Go (projet Ynov).",
+    description: "Forum fitness (projet Ynov).",
     stack: ["Go", "SQLite"],
     github: "https://github.com/Nixus-security",
+  },
+];
+
+export type AIProject = {
+  title: string;
+  subtitle: string;
+  description: string;
+  stack: string[];
+  github: string;
+};
+
+export const aiProjects: AIProject[] = [
+  {
+    title: "AlgoTrad",
+    subtitle: "Trading algorithmique",
+    description: "Signaux de trading issus d'un LSTM, d'un ensemble XGBoost et d'une analyse de sentiment FinBERT.",
+    stack: ["TensorFlow", "XGBoost", "FinBERT"],
+    github: "https://github.com/Nixus-security/AlgoTrad",
+  },
+  {
+    title: "GnawLead",
+    subtitle: "Pipeline LLM",
+    description: "Scraping Reddit et Twitter, puis scoring de l'intention d'achat par LLM.",
+    stack: ["LLM", "Playwright", "Docker"],
+    github: "https://github.com/Nixus-security/ScrapLead",
+  },
+  {
+    title: "Face Lock",
+    subtitle: "Vision par ordinateur",
+    description: "Reconnaissance faciale en temps réel qui verrouille le poste face à un inconnu.",
+    stack: ["OpenCV", "MediaPipe", "dlib"],
+    github: "https://github.com/Nixus-security/reco-facial-detection",
   },
 ];
 
@@ -91,7 +117,10 @@ export const skills = {
     { name: "Go", level: "Intermédiaire" },
     { name: "Burp Suite", level: "Sécurité offensive" },
     { name: "Git & Linux", level: "Quotidien" },
-    { name: "IA / Prompt", level: "Outillage" },
+    { name: "Machine Learning", level: "Avancé" },
+    { name: "Deep Learning & NLP", level: "Intermédiaire" },
+    { name: "Vision par ordinateur", level: "Intermédiaire" },
+    { name: "LLM & Agents IA", level: "Avancé" },
   ],
   soft: ["Communication", "Adaptabilité", "Relation client", "Innovation", "Autonomie"],
   languages: [

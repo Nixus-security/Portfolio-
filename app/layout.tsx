@@ -31,13 +31,16 @@ const menu = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Anthony Nagul — Étudiant en Cybersécurité & Développeur Web",
+  title: "Anthony Nagul — Cybersécurité, IA & Développement Web",
   description:
-    "Portfolio d'Anthony Nagul, étudiant en Bachelor Cybersécurité à Ynov Campus Lyon. Développement web (Next.js, TypeScript), sécurité offensive et relation client. À la recherche d'un stage en cybersécurité.",
+    "Portfolio d'Anthony Nagul, étudiant en Bachelor Cybersécurité à Ynov Campus Lyon. Machine learning, IA et LLM (TensorFlow, XGBoost, Transformers), développement web (Next.js, TypeScript) et sécurité offensive. À la recherche d'un stage en cybersécurité.",
   keywords: [
     "Anthony Nagul",
     "Cybersécurité",
     "Développeur Web",
+    "Machine Learning",
+    "Intelligence Artificielle",
+    "LLM",
     "Next.js",
     "Lyon",
     "Ynov",
@@ -45,9 +48,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Anthony Nagul" }],
   openGraph: {
-    title: "Anthony Nagul — Cybersécurité & Développement Web",
+    title: "Anthony Nagul — Cybersécurité, IA & Développement Web",
     description:
-      "Étudiant en cybersécurité à Lyon, développeur web. Découvrez mes projets : Brasserie Le Ste Foy, KLT et plus.",
+      "Étudiant en cybersécurité à Lyon, passionné d'IA et de machine learning. Découvrez mes projets : AlgoTrad, GnawLead, Brasserie Le Ste Foy et plus.",
     type: "website",
     locale: "fr_FR",
   },

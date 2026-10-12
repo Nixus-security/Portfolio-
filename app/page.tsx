@@ -3,6 +3,7 @@ import { Menu } from "./components/Menu";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
 import { Skills } from "./components/Skills";
+import { AILab } from "./components/AILab";
 import { Projects } from "./components/Projects";
 import { Parcours } from "./components/Parcours";
 import { Contact } from "./components/Contact";
@@ -17,6 +18,7 @@ export default function Home() {
         <Hero />
       <About />
       <Skills />
+      <AILab />
       <Projects />
       <Parcours />
         <Contact />

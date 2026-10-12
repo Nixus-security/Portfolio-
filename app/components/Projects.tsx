@@ -58,7 +58,7 @@ export function Projects() {
         </h2>
       </AnimatedContent>
 
-      <div className="mt-16 space-y-24">
+      <div className="mt-16 space-y-20">
         {featured.map((p, i) => (
           <div
             key={p.slug}
@@ -124,11 +124,11 @@ export function Projects() {
 
       {/* Other projects */}
       <AnimatedContent distance={30}>
-        <h3 className="mt-28 font-mono text-xs uppercase tracking-[0.2em] text-faint">
+        <h3 className="mt-24 font-mono text-xs uppercase tracking-[0.2em] text-faint">
           Autres réalisations
         </h3>
       </AnimatedContent>
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {otherProjects.map((p, i) => (
           <AnimatedContent key={p.title} distance={30} delay={i * 0.05}>
             <a href={p.github} target="_blank" rel="noopener noreferrer" className="group block h-full">

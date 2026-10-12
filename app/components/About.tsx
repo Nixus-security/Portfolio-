@@ -5,7 +5,7 @@ import TypewriterText from "./reactbits/TypewriterText";
 import GlitchTag from "./reactbits/GlitchTag";
 
 const facts = [
-  { k: "Domaine", v: "Cybersécurité & Web" },
+  { k: "Domaine", v: "Cybersécurité · IA · Web" },
   { k: "Mobilité", v: "Permis B" },
   { k: "Langues", v: "FR · RU · EN" },
 ];

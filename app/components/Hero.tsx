@@ -15,6 +15,11 @@ import {
   SiTailwindcss,
   SiHtml5,
   SiJavascript,
+  SiTensorflow,
+  SiPytorch,
+  SiScikitlearn,
+  SiOpencv,
+  SiHuggingface,
 } from "react-icons/si";
 import { FiArrowRight, FiMail } from "react-icons/fi";
 import AnimatedContent from "./reactbits/AnimatedContent";
@@ -63,7 +68,9 @@ export function Hero() {
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">
               Étudiant en <span className="text-cream">Bachelor Cybersécurité</span> à Ynov
               Campus Lyon. Je conçois et développe des{" "}
-              <span className="text-cream">sites web modernes</span> et j'explore la{" "}
+              <span className="text-cream">sites web modernes</span>, des{" "}
+              <span className="text-cream">modèles de machine learning</span> et des{" "}
+              <span className="text-cream">outils propulsés par l'IA</span>, et j'explore la{" "}
               <span className="text-cream">sécurité offensive</span>.
             </p>
           </AnimatedContent>
@@ -103,6 +110,11 @@ export function Hero() {
             { node: <SiNextdotjs className="text-[40px] text-gold/70 hover:text-gold transition-colors" aria-label="Next.js" /> },
             { node: <SiTypescript className="text-[40px] text-gold/70 hover:text-gold transition-colors" aria-label="TypeScript" /> },
             { node: <SiPython className="text-[40px] text-gold/70 hover:text-gold transition-colors" aria-label="Python" /> },
+            { node: <SiTensorflow className="text-[40px] text-gold/70 hover:text-gold transition-colors" aria-label="TensorFlow" /> },
+            { node: <SiPytorch className="text-[40px] text-gold/70 hover:text-gold transition-colors" aria-label="PyTorch" /> },
+            { node: <SiScikitlearn className="text-[40px] text-gold/70 hover:text-gold transition-colors" aria-label="scikit-learn" /> },
+            { node: <SiHuggingface className="text-[40px] text-gold/70 hover:text-gold transition-colors" aria-label="Hugging Face" /> },
+            { node: <SiOpencv className="text-[40px] text-gold/70 hover:text-gold transition-colors" aria-label="OpenCV" /> },
             { node: <SiGo className="text-[40px] text-gold/70 hover:text-gold transition-colors" aria-label="Go" /> },
             { node: <SiReact className="text-[40px] text-gold/70 hover:text-gold transition-colors" aria-label="React" /> },
             { node: <SiTailwindcss className="text-[40px] text-gold/70 hover:text-gold transition-colors" aria-label="Tailwind CSS" /> },
