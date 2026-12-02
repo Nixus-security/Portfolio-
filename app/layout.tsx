@@ -1,69 +1,30 @@
 import type { Metadata } from "next";
-import { Montserrat, JetBrains_Mono } from "next/font/google";
+import { Manrope, DM_Sans, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const display = Montserrat({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const body = Montserrat({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-body",
-  display: "swap",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const menu = Montserrat({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-menu",
-  display: "swap",
-});
+const manrope = Manrope({ subsets: ["latin"], weight: ["300", "500", "700", "800"], variable: "--font-manrope", display: "swap" });
+const inter = Inter({ subsets: ["latin"], weight: ["900"], variable: "--font-inter", display: "swap" });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-plex-mono", display: "swap" });
+const dmSans = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-dm-sans", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Anthony Nagul — Cybersécurité, IA & Développement Web",
+  title: "Anthony Nagul, cybersécurité appliquée à l'IA",
   description:
-    "Portfolio d'Anthony Nagul, étudiant en Bachelor Cybersécurité à Ynov Campus Lyon. Machine learning, IA et LLM (TensorFlow, XGBoost, Transformers), développement web (Next.js, TypeScript) et sécurité offensive. À la recherche d'un stage en cybersécurité.",
-  keywords: [
-    "Anthony Nagul",
-    "Cybersécurité",
-    "Développeur Web",
-    "Machine Learning",
-    "Intelligence Artificielle",
-    "LLM",
-    "Next.js",
-    "Lyon",
-    "Ynov",
-    "Portfolio",
-  ],
+    "Expert Claude Code, systèmes agentiques et sécurité des systèmes IA. Étudiant en B2 Cybersécurité à Ynov Lyon, en recherche de stage.",
   authors: [{ name: "Anthony Nagul" }],
   openGraph: {
-    title: "Anthony Nagul — Cybersécurité, IA & Développement Web",
-    description:
-      "Étudiant en cybersécurité à Lyon, passionné d'IA et de machine learning. Découvrez mes projets : AlgoTrad, GnawLead, Brasserie Le Ste Foy et plus.",
+    title: "Anthony Nagul, cybersécurité appliquée à l'IA",
+    description: "Systèmes agentiques, sécurité IA et machine learning en Rust. Stage de 5 semaines recherché pour juillet 2027.",
     type: "website",
     locale: "fr_FR",
+    images: ["/anthony.webp"],
   },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${display.variable} ${body.variable} ${mono.variable} ${menu.variable}`}>
-      <body className="grain antialiased">{children}</body>
+    <html lang="fr" className={`${manrope.variable} ${dmSans.variable} ${inter.variable} ${plexMono.variable}`}>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }
