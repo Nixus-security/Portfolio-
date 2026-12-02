@@ -55,7 +55,7 @@ export function AutoTour() {
         const r = el.getBoundingClientRect();
         return r.top < vh * 0.5 && r.bottom > vh * 0.5;
       });
-      y.current += (inScene ? 0.32 : 0.5) * vh * dt;
+      y.current += (inScene ? 0.17 : 0.28) * vh * dt;
       const max = document.documentElement.scrollHeight - vh;
       const target = Math.min(y.current, max);
       const lenis = getLenis();
