@@ -107,3 +107,20 @@ img {
     transform: none;
   }
 }
+
+/* Téléphones en paysage : peu de hauteur, on libère l'écran pour la scène 3D. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .interlude-topics {
+    display: none;
+  }
+
+  .interlude-pad {
+    padding-top: 3.5rem;
+  }
+
+  .interlude-title {
+    font-size: 1.25rem;
+    line-height: 1.2;
+    max-width: 22rem;
+  }
+}

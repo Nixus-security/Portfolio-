@@ -22,7 +22,7 @@ export const scenes: SceneDef[] = [
   {
     id: "gears",
     model: "/models/mlp.glb",
-    width: 4.8,
+    width: 4.0,
     index: "02",
     label: "Projet phare",
     title: "Un réseau de neurones codé à la main, 120 fois plus vite en Rust.",
@@ -31,7 +31,7 @@ export const scenes: SceneDef[] = [
   {
     id: "candles",
     model: "/models/cnn.glb",
-    width: 5.0,
+    width: 4.9,
     index: "03",
     label: "Projets ML / IA",
     title: "Des réseaux qui voient, d'autres qui tradent.",

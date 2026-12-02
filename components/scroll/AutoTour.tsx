@@ -60,7 +60,7 @@ export function AutoTour() {
       const target = Math.min(y.current, max);
       const lenis = getLenis();
       if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
-      else window.scrollTo(0, target);
+      else window.scrollTo({ top: target, behavior: "instant" });
       if (target >= max - 1) {
         stop("done");
         return;

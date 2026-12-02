@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import { scenes } from "./scenes";
-import { measure } from "./progress";
+import { measure, subscribe } from "./progress";
 
 // Positions des sujets autour de l'objet central (en % de l'écran), en partant du haut à gauche.
 const SLOTS = [
@@ -22,18 +22,15 @@ export function Interlude({ id }: { id: string }) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    let frame = 0;
     let last = -1;
-    const tick = () => {
-      const { progress } = measure(el);
+    return subscribe(() => {
+      const { progress, presence } = measure(el);
+      if (presence <= 0 && last === 0) return;
       if (Math.abs(progress - last) > 0.001) {
         el.style.setProperty("--p", progress.toFixed(4));
         last = progress;
       }
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    });
   }, []);
 
   const step = 0.6 / def.topics.length;
@@ -43,20 +40,20 @@ export function Interlude({ id }: { id: string }) {
       ref={ref}
       id={`scene-${def.id}`}
       aria-label={def.label}
-      className="interlude relative h-[220svh]"
+      className="interlude relative h-[200svh] md:h-[220svh]"
       style={{ "--p": 0 } as CSSProperties}
     >
       <div className="sticky top-0 h-svh overflow-hidden">
-        <div className="mx-auto flex h-full max-w-6xl flex-col px-4 pt-16 sm:px-6 md:pt-20">
+        <div className="mx-auto flex h-full max-w-6xl flex-col px-4 pt-16 sm:px-6 md:pt-20 interlude-pad">
           <div className="interlude-head max-w-xl">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-label">
               {def.index} · {def.label}
             </p>
-            <p className="mt-3 font-display text-3xl font-extrabold tracking-tight text-foreground md:text-4xl lg:text-5xl">{def.title}</p>
+            <p className="interlude-title mt-3 font-display text-[1.65rem] leading-tight font-extrabold tracking-tight text-foreground min-[400px]:text-3xl md:text-4xl lg:text-5xl">{def.title}</p>
           </div>
         </div>
 
-        <ul className="absolute inset-0 hidden md:block" aria-label={`Sujets : ${def.label}`}>
+        <ul className="interlude-topics absolute inset-0 hidden md:block" aria-label={`Sujets : ${def.label}`}>
           {def.topics.map((t, i) => (
             <li
               key={t}
@@ -71,7 +68,7 @@ export function Interlude({ id }: { id: string }) {
           ))}
         </ul>
 
-        <ul className="absolute inset-x-4 bottom-8 flex flex-wrap gap-2 md:hidden" aria-label={`Sujets : ${def.label}`}>
+        <ul className="interlude-topics absolute inset-x-4 bottom-8 flex flex-wrap gap-2 md:hidden" aria-label={`Sujets : ${def.label}`}>
           {def.topics.map((t, i) => (
             <li key={t} className="interlude-topic" style={{ "--at": (0.12 + i * step).toFixed(3) } as CSSProperties}>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-foreground bg-surface px-3 py-1.5 text-xs font-medium text-foreground shadow-[2px_2px_0_var(--color-accent)]">

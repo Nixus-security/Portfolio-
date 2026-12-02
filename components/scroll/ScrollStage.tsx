@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -56,6 +56,14 @@ function SceneModel({ def, reduced }: { def: SceneDef; reduced: boolean }) {
 
     // L'animation Blender avance avec le scroll (jusqu'à 85 % du trajet), lissée pour rester fluide.
     const target = reduced ? duration : Math.min(1, progress / 0.85) * duration;
+
+    // Hors écran : aucun calcul d'animation (important sur téléphone), le temps se cale sur la position.
+    if (presence <= 0 && s.presence < 0.002) {
+      s.time = target;
+      g.visible = false;
+      return;
+    }
+
     s.time = reduced ? target : smooth(s.time, target, dt, 6);
     s.presence = reduced ? presence : smooth(s.presence, presence, dt, 8);
     mixer.setTime(Math.min(s.time, duration - 1e-4));
@@ -98,16 +106,36 @@ function Environment() {
   return null;
 }
 
+// Ne charge et ne monte un modèle que lorsque son intermède approche (économise données et mémoire sur téléphone).
+function useNearScenes() {
+  const [near, setNear] = useState<Set<string>>(() => new Set());
+  useEffect(() => {
+    const els = scenes.map((s) => document.getElementById(`scene-${s.id}`)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        const add = entries.filter((e) => e.isIntersecting).map((e) => e.target.id.replace("scene-", ""));
+        if (add.length) setNear((prev) => (add.every((id) => prev.has(id)) ? prev : new Set([...prev, ...add])));
+      },
+      { rootMargin: "250% 0px 250% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return near;
+}
+
 export function ScrollStage() {
   const reduced = useMemo(
     () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     [],
   );
+  const coarse = useMemo(() => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches, []);
+  const near = useNearScenes();
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-0 h-lvh">
       <Canvas
-        dpr={[1, 1.75]}
+        dpr={coarse ? [1, 1.5] : [1, 1.75]}
         camera={{ position: [0, 0.15, 6], fov: 35 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >
@@ -117,9 +145,11 @@ export function ScrollStage() {
         <directionalLight position={[0, 3, -5]} intensity={1.4} color="#ffffff" />
         <Environment />
         <Suspense fallback={null}>
-          {scenes.map((def) => (
-            <SceneModel key={def.id} def={def} reduced={reduced} />
-          ))}
+          {scenes
+            .filter((def) => near.has(def.id))
+            .map((def) => (
+              <SceneModel key={def.id} def={def} reduced={reduced} />
+            ))}
         </Suspense>
       </Canvas>
     </div>
