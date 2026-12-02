@@ -63,7 +63,7 @@ export function Interlude({ id }: { id: string }) {
               className={`interlude-topic absolute ${SLOTS[i % SLOTS.length]}`}
               style={{ "--at": (0.12 + i * step).toFixed(3) } as CSSProperties}
             >
-              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground shadow-sm">
+              <span className="inline-flex items-center gap-2 rounded-full border border-foreground bg-surface px-4 py-2 text-sm font-medium text-foreground shadow-[3px_3px_0_var(--color-accent)]">
                 <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
                 {t}
               </span>
@@ -74,7 +74,8 @@ export function Interlude({ id }: { id: string }) {
         <ul className="absolute inset-x-4 bottom-8 flex flex-wrap gap-2 md:hidden" aria-label={`Sujets : ${def.label}`}>
           {def.topics.map((t, i) => (
             <li key={t} className="interlude-topic" style={{ "--at": (0.12 + i * step).toFixed(3) } as CSSProperties}>
-              <span className="inline-flex rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-foreground bg-surface px-3 py-1.5 text-xs font-medium text-foreground shadow-[2px_2px_0_var(--color-accent)]">
+                <span className="size-1 rounded-full bg-accent" aria-hidden="true" />
                 {t}
               </span>
             </li>

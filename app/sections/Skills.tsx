@@ -1,5 +1,65 @@
+import {
+  siClaude,
+  siModelcontextprotocol,
+  siPython,
+  siRust,
+  siGo,
+  siFastapi,
+  siReact,
+  siNextdotjs,
+  siTypescript,
+  siMysql,
+  siOpencv,
+  siWireshark,
+  siGit,
+  siLinux,
+  siDocker,
+} from "simple-icons";
+import { CommandLineIcon, GlobeAltIcon } from "@heroicons/react/24/outline";
 import { SectionTitle } from "./ui";
 import { skills } from "../data";
+
+type Tool = { name: string; path?: string; Fallback?: typeof CommandLineIcon };
+
+const toolGroups: { label: string; tools: Tool[] }[] = [
+  {
+    label: "IA & agents",
+    tools: [
+      { name: "Claude Code", path: siClaude.path },
+      { name: "Codex", Fallback: CommandLineIcon },
+      { name: "MCP", path: siModelcontextprotocol.path },
+      { name: "OpenCV", path: siOpencv.path },
+    ],
+  },
+  {
+    label: "Langages",
+    tools: [
+      { name: "Python", path: siPython.path },
+      { name: "Rust", path: siRust.path },
+      { name: "Go", path: siGo.path },
+      { name: "TypeScript", path: siTypescript.path },
+    ],
+  },
+  {
+    label: "Web & data",
+    tools: [
+      { name: "React", path: siReact.path },
+      { name: "Next.js", path: siNextdotjs.path },
+      { name: "FastAPI", path: siFastapi.path },
+      { name: "MySQL", path: siMysql.path },
+    ],
+  },
+  {
+    label: "Réseau & ops",
+    tools: [
+      { name: "Nmap", Fallback: GlobeAltIcon },
+      { name: "Wireshark", path: siWireshark.path },
+      { name: "Git", path: siGit.path },
+      { name: "Linux", path: siLinux.path },
+      { name: "Docker", path: siDocker.path },
+    ],
+  },
+];
 
 export function Skills() {
   return (
@@ -8,6 +68,35 @@ export function Skills() {
         <SectionTitle id="competences-title" label="Compétences">
           Ce que j&apos;utilise au quotidien.
         </SectionTitle>
+
+        <div data-reveal className="mb-16 grid gap-4 md:grid-cols-2">
+          {toolGroups.map((group) => (
+            <section
+              key={group.label}
+              aria-label={group.label}
+              className="min-w-0 rounded-card border border-sage-strong bg-surface p-5"
+            >
+              <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-label">{group.label}</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {group.tools.map(({ name, path, Fallback }) => (
+                  <li
+                    key={name}
+                    className="flex min-h-11 items-center gap-2 rounded-lg border border-sage-strong bg-background px-3 text-sm font-medium text-foreground"
+                  >
+                    {path ? (
+                      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 shrink-0 fill-current text-accent">
+                        <path d={path} />
+                      </svg>
+                    ) : Fallback ? (
+                      <Fallback aria-hidden="true" className="size-5 shrink-0 text-accent" />
+                    ) : null}
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
 
         <div className="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <ul data-reveal className="grid gap-x-10 sm:grid-cols-2">

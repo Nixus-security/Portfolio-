@@ -67,10 +67,9 @@ export function Hero() {
         ]
       }}
       navCta={{ label: 'Contact', href: '#contact' }}
-      navStatus={{ label: 'Disponible', detail: 'Stage juillet 2027' }}
       name={{ first: 'Nagul', last: 'Anthony', full: profile.name }}
       intro={{
-        roles: ['IA & agents', 'Claude Code', 'Cybersécurité'],
+        roles: [],
         headline: ['Agents IA,', 'modèles', 'et sécurité.'],
         description: `Expert Claude Code, je conçois des systèmes agentiques et je sécurise des systèmes IA. Étudiant en B2 Cybersécurité à Ynov Lyon, je cherche un stage de 5 semaines.`
       }}

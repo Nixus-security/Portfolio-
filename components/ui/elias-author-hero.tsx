@@ -689,19 +689,21 @@ const HeroNavbar = () => {
           </span>
         </a>
 
-        <m.p
-          className='ea-nav-status'
-          initial={{ opacity: 0 }}
-          animate={started ? { opacity: 1 } : undefined}
-          transition={reveal(reduceMotion, MOTION.delays.nav + 0.5, 0.8)}
-        >
-          <span aria-hidden className='ea-nav-status-dot' />
-          {NAV_STATUS.label}
-          <span aria-hidden className='text-ea-accent'>
-            ·
-          </span>
-          <span className='text-ea-ink'>{NAV_STATUS.detail}</span>
-        </m.p>
+        {NAV_STATUS.label ? (
+          <m.p
+            className='ea-nav-status'
+            initial={{ opacity: 0 }}
+            animate={started ? { opacity: 1 } : undefined}
+            transition={reveal(reduceMotion, MOTION.delays.nav + 0.5, 0.8)}
+          >
+            <span aria-hidden className='ea-nav-status-dot' />
+            {NAV_STATUS.label}
+            <span aria-hidden className='text-ea-accent'>
+              ·
+            </span>
+            <span className='text-ea-ink'>{NAV_STATUS.detail}</span>
+          </m.p>
+        ) : null}
 
         <ul className='ea-nav-left'>
           {left.map((link, index) => (
@@ -741,23 +743,25 @@ const AuthorIntro = () => {
 
   return (
     <div className='ea-intro'>
-      <m.p
-        className='ea-intro-roles text-ea-ink font-medium uppercase'
-        initial={WRITTEN.hidden}
-        animate={started ? WRITTEN.shown : undefined}
-        transition={reveal(reduceMotion, start, 0.9)}
-      >
-        {INTRO.roles.map((role, index) => (
-          <Fragment key={role}>
-            {index > 0 && (
-              <span aria-hidden className='text-ea-accent'>
-                /
-              </span>
-            )}
-            <span>{role}</span>
-          </Fragment>
-        ))}
-      </m.p>
+      {INTRO.roles.length > 0 && (
+        <m.p
+          className='ea-intro-roles text-ea-ink font-medium uppercase'
+          initial={WRITTEN.hidden}
+          animate={started ? WRITTEN.shown : undefined}
+          transition={reveal(reduceMotion, start, 0.9)}
+        >
+          {INTRO.roles.map((role, index) => (
+            <Fragment key={role}>
+              {index > 0 && (
+                <span aria-hidden className='text-ea-accent'>
+                  /
+                </span>
+              )}
+              <span>{role}</span>
+            </Fragment>
+          ))}
+        </m.p>
+      )}
 
       <p className='ea-intro-headline text-ea-ink font-medium'>
         {INTRO.headline.map((line, index) => (
