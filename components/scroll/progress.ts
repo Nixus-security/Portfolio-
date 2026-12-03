@@ -39,7 +39,8 @@ function metrics(el: HTMLElement): Metrics {
  */
 export function measure(el: HTMLElement) {
   const m = metrics(el);
-  const vh = window.innerHeight;
+  // Pas window.innerHeight : il change quand la barre d'adresse du téléphone se replie, et le modèle saute.
+  const vh = m.stick;
   const rectTop = m.top - window.scrollY;
   const progress = clamp01(-rectTop / Math.max(1, m.height - m.stick));
   const enter = clamp01((vh - rectTop) / vh);

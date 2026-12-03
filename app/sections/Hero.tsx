@@ -15,7 +15,7 @@ const books: EliasBook[] = [
     colors: { cover: '#e1e9dc', type: ink, spine: '#2f4a3a' },
     chapter: 'Machine learning',
     chapterTitle: "Jusqu'à ×120 plus rapide",
-    text: "Trois modèles codés from scratch en Python et en Rust, sans dépendance. Mêmes prédictions, entraînement jusqu'à 120 fois plus rapide en Rust."
+    text: "Le même résultat, plus vite : sur trois modèles codés from scratch, Rust s'entraîne 4 à 120 fois plus vite que Python."
   },
   {
     label: 'Projet ML / IA',
@@ -26,7 +26,7 @@ const books: EliasBook[] = [
     colors: { cover: '#e4eadf', type: ink, spine: '#2f4a3a' },
     chapter: 'Projet ML / IA',
     chapterTitle: 'Trading algorithmique',
-    text: 'Collecte de données, features, modèles ML, stratégies et backtesting 2021-2025. Connecté aux API Alpaca et Interactive Brokers, déployé avec systemd.'
+    text: 'Tester une stratégie sur 2021-2025 avant de risquer un euro. Connecté aux API Alpaca et Interactive Brokers, déployé avec systemd.'
   },
   {
     label: 'Projet ML / IA',
@@ -71,7 +71,7 @@ export function Hero() {
       intro={{
         roles: [],
         headline: ['Agents IA,', 'modèles', 'et sécurité.'],
-        description: `Expert Claude Code, je conçois des systèmes agentiques et je sécurise des systèmes IA. Étudiant en B2 Cybersécurité à Ynov Lyon, je cherche un stage de 5 semaines.`
+        description: `Je mets des agents IA au travail dans votre équipe et je sécurise vos systèmes IA. Étudiant en B2 Cybersécurité à Ynov Lyon, je cherche un stage de 5 semaines.`
       }}
       portrait={{ src: '/anthony.webp', width: 1145, height: 1139, alt: "Portrait d'Anthony Nagul, pull noir zippé" }}
       books={books}

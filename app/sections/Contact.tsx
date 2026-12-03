@@ -17,7 +17,7 @@ export function Contact() {
         <div data-reveal className="min-w-0">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-label">Contact</p>
           <h2 id="contact-title" className="mt-3 font-display text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">
-            Un stage à proposer ?
+            Un besoin en IA ou en sécurité ?
           </h2>
           <p className="mt-5 max-w-lg text-lg text-muted-foreground">
             5 semaines en juillet 2027, ou en plusieurs périodes d&apos;ici là. Partout en France, permis B.

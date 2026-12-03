@@ -5,13 +5,13 @@ export function AIExpertise() {
     <section id="expertise" aria-labelledby="expertise-title" className="bg-foreground text-background">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 md:py-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div data-reveal className="min-w-0 lg:sticky lg:top-12 lg:self-start">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sage-strong">Expertise IA</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-sage-strong">Ce que je vous apporte</p>
           <h2 id="expertise-title" className="mt-3 font-display text-4xl font-extrabold tracking-tight md:text-5xl">
-            Je fais travailler l&apos;IA, et je la sécurise.
+            Une IA qui travaille pour vous, sans vous exposer.
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-sage">
-            J&apos;utilise les meilleurs harnais d&apos;agents au quotidien, en personnel comme en entreprise. Mon objectif :
-            des résultats fiables, des systèmes sûrs et un coût maîtrisé.
+            J&apos;utilise les harnais d&apos;agents au quotidien. En stage, je les mets au service de trois objectifs : des
+            résultats fiables, des systèmes sûrs et un coût maîtrisé.
           </p>
         </div>
 

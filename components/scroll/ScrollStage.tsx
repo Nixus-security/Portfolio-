@@ -17,8 +17,8 @@ function SceneModel({ def, reduced }: { def: SceneDef; reduced: boolean }) {
   const gltf = useLoader(GLTFLoader, def.model);
   const group = useRef<THREE.Group>(null);
   const el = useRef<HTMLElement | null>(null);
-  const state = useRef({ time: 0, presence: 0 });
-  const { viewport } = useThree();
+  const state = useRef({ time: 0, presence: 0, progress: 0 });
+  const { viewport, gl, scene, camera } = useThree();
 
   const materials = useMemo(() => {
     const set = new Set<THREE.Material>();
@@ -43,6 +43,13 @@ function SceneModel({ def, reduced }: { def: SceneDef; reduced: boolean }) {
     return { mixer: m, duration: d };
   }, [gltf]);
 
+  // Compile les shaders dès le chargement, pour éviter un à-coup à la première apparition en plein scroll.
+  useEffect(() => {
+    // transparent avant compilation : sinon le programme est opaque et le fondu ne marche plus.
+    for (const m of materials) m.transparent = true;
+    void gl.compileAsync(gltf.scene, camera, scene);
+  }, [gltf, materials, gl, camera, scene]);
+
   useEffect(() => {
     el.current = document.getElementById(`scene-${def.id}`);
   }, [def.id]);
@@ -60,12 +67,14 @@ function SceneModel({ def, reduced }: { def: SceneDef; reduced: boolean }) {
     // Hors écran : aucun calcul d'animation (important sur téléphone), le temps se cale sur la position.
     if (presence <= 0 && s.presence < 0.002) {
       s.time = target;
+      s.progress = progress;
       g.visible = false;
       return;
     }
 
     s.time = reduced ? target : smooth(s.time, target, dt, 6);
     s.presence = reduced ? presence : smooth(s.presence, presence, dt, 8);
+    s.progress = reduced ? progress : smooth(s.progress, progress, dt, 6);
     mixer.setTime(Math.min(s.time, duration - 1e-4));
 
     const visible = s.presence > 0.002;
@@ -76,7 +85,7 @@ function SceneModel({ def, reduced }: { def: SceneDef; reduced: boolean }) {
     const p = easeOut(s.presence);
     g.scale.setScalar(fit * (0.7 + 0.3 * p));
     g.position.y = -0.38 * fit + (1 - p) * -0.6;
-    g.rotation.y = reduced ? 0 : Math.sin(clock.elapsedTime * 0.35) * 0.12 + (progress - 0.5) * 0.5;
+    g.rotation.y = reduced ? 0 : Math.sin(clock.elapsedTime * 0.35) * 0.12 + (s.progress - 0.5) * 0.5;
     const fading = p < 0.999;
     for (const m of materials) {
       m.transparent = fading;
@@ -135,8 +144,10 @@ export function ScrollStage() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-0 h-lvh">
       <Canvas
-        dpr={coarse ? [1, 1.5] : [1, 1.75]}
+        dpr={coarse ? [1, 1.25] : [1, 1.75]}
         camera={{ position: [0, 0.15, 6], fov: 35 }}
+        // Le canvas est fixe : le remesurer au scroll le redimensionne pour rien sur téléphone (barre d'adresse).
+        resize={{ scroll: false }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       >
         <hemisphereLight args={["#ffffff", "#c9d6c6", 0.5]} />
@@ -144,13 +155,14 @@ export function ScrollStage() {
         <directionalLight position={[4, 1, 3]} intensity={0.9} color="#e4eadf" />
         <directionalLight position={[0, 3, -5]} intensity={1.4} color="#ffffff" />
         <Environment />
-        <Suspense fallback={null}>
-          {scenes
-            .filter((def) => near.has(def.id))
-            .map((def) => (
-              <SceneModel key={def.id} def={def} reduced={reduced} />
-            ))}
-        </Suspense>
+        {/* Un Suspense par modèle : le chargement du suivant ne doit pas masquer celui affiché. */}
+        {scenes
+          .filter((def) => near.has(def.id))
+          .map((def) => (
+            <Suspense key={def.id} fallback={null}>
+              <SceneModel def={def} reduced={reduced} />
+            </Suspense>
+          ))}
       </Canvas>
     </div>
   );

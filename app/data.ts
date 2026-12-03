@@ -36,7 +36,7 @@ export const otherProjects = [
   },
   {
     title: "GnawLead",
-    description: "Scraping Reddit et Twitter, puis scoring de l'intention d'achat par LLM.",
+    description: "Repère des prospects sur Reddit et Twitter : un LLM note l'intention d'achat de chaque message.",
     stack: ["LLM", "Playwright", "Docker"],
     github: "https://github.com/Nixus-security/ScrapLead",
   },
@@ -56,9 +56,9 @@ export const aiProjects: AIProject[] = [
     title: "AlgoTrad",
     subtitle: "Trading algorithmique",
     description:
-      "Architecture modulaire : collecte de données, features, modèles ML, stratégies, backtesting, alertes et tableau de bord.",
+      "Une stratégie se teste sur 5 années de données (2021 à 2025) avant d'engager de l'argent. De la collecte au tableau de bord et aux alertes, tout est modulaire.",
     points: [
-      "Backtesting 2021-2025 sur small/mid caps et crypto",
+      "Backtesting sur small/mid caps et crypto",
       "API Alpaca & Interactive Brokers",
       "Déploiement serveur automatisé (systemd)",
     ],
@@ -69,7 +69,7 @@ export const aiProjects: AIProject[] = [
     title: "Reconnaissance faciale",
     subtitle: "Verrouillage de sécurité",
     description:
-      "Détection de visages en temps réel (jusqu'à 5), reconnaissance en arrière-plan sur un thread séparé et suivi pour lisser les positions.",
+      "Protège un poste de travail face à un inconnu. Jusqu'à 5 visages détectés en temps réel, reconnaissance sur un thread séparé et suivi des positions.",
     points: [
       "Verrouille le poste si un inconnu est détecté pendant une activité",
       "Déverrouillage par visage autorisé ou mot de passe",
@@ -145,36 +145,36 @@ export const education = [
 
 export const aiExpertise = [
   {
-    title: "Claude Code, niveau expert",
-    text: "Certifié Claude Code. Je configure skills, hooks, sous-agents et serveurs MCP pour adapter l'agent à chaque projet et à chaque équipe.",
+    title: "Un agent adapté à votre équipe",
+    text: "Certifié Claude Code, je configure skills, hooks, sous-agents et serveurs MCP pour que l'agent suive vos projets et vos règles.",
   },
   {
-    title: "Harnais et systèmes agentiques",
-    text: "Je conçois des systèmes d'agents pour un usage personnel comme pour l'entreprise : découpage des tâches, outils, mémoire, garde-fous et validation humaine sur les actions sensibles.",
+    title: "Des tâches déléguées sans perdre la main",
+    text: "Je conçois des systèmes d'agents avec découpage des tâches, outils, mémoire et garde-fous. Une personne de votre équipe valide chaque action sensible.",
   },
   {
-    title: "Sécurité des modèles et des systèmes IA",
-    text: "Injection de prompt, fuite de données, permissions des outils, gestion des secrets. J'analyse un système IA comme une surface d'attaque, puis je le durcis.",
+    title: "Vos failles IA trouvées et corrigées",
+    text: "J'analyse votre système IA comme une surface d'attaque (injection de prompt, fuite de données, permissions des outils, secrets), puis je le durcis.",
   },
   {
-    title: "Des résultats de qualité, à chaque fois",
-    text: "Consignes précises, contexte choisi, critères de réussite explicites et boucles de vérification. La qualité se prépare avant la génération.",
+    title: "Des résultats que vous pouvez vérifier",
+    text: "Consignes précises, critères de réussite fixés à l'avance et boucles de vérification : vous savez ce qui a été contrôlé avant de l'utiliser.",
   },
   {
-    title: "Optimisation des tokens",
-    text: "Contexte minimal et ciblé, sous-agents pour les recherches longues, sorties compressées. Le même résultat pour une fraction du coût.",
+    title: "Une facture IA surveillée",
+    text: "Pour limiter les tokens consommés : contexte minimal et ciblé, sous-agents pour les recherches longues, sorties compressées.",
   },
   {
-    title: "Des modèles pour des tâches précises",
-    text: "Je comprends comment un modèle apprend, et je choisis, entraîne ou conçois celui qui répond à un besoin donné, de la régression linéaire au réseau de neurones codé à la main.",
+    title: "Le modèle adapté à votre besoin",
+    text: "Je choisis, entraîne ou conçois le modèle qui répond au problème, de la régression linéaire au réseau de neurones codé à la main.",
   },
 ];
 
 export const rustProject = {
-  title: "Machine learning : Python vs Rust",
+  title: "Entraînement jusqu'à ×120 plus rapide en Rust",
   github: "https://github.com/Nixus-security/Machine-learning",
   intro:
-    "Trois modèles codés from scratch en Python (NumPy) et en Rust (bibliothèque standard, aucune dépendance), comparés sur le même problème : prédire le prix d'une voiture. Mêmes données, même initialisation, mêmes hyperparamètres, prédictions identiques. Seul le temps de calcul change.",
+    "Ce que je peux vous apporter : un calcul plus rapide à résultat égal. Sur trois modèles qui prédisent le prix d'une voiture, ma version Rust (sans dépendance) s'entraîne 4 à 120 fois plus vite que ma version Python (NumPy). Mêmes données, mêmes hyperparamètres, prédictions identiques.",
   benchmarks: [
     { model: "Régression linéaire", python: 66, rust: 6.5, speedup: "×8 à ×13", r2: "0,634" },
     { model: "Descente de gradient stochastique", python: 74, rust: 0.6, speedup: "×120", r2: "0,607" },
