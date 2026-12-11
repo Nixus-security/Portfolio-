@@ -2,6 +2,7 @@
 
 import Elias, { type EliasBook } from '@/components/ui/elias-author-hero'
 import { profile } from '../data'
+import { servicesVisibles } from '../services/config'
 
 const ink = '#1c2a22'
 
@@ -40,15 +41,15 @@ const books: EliasBook[] = [
     text: "Jusqu'à 5 visages suivis en temps réel. Un inconnu devant le clavier verrouille le poste, un visage autorisé ou un mot de passe le déverrouille."
   },
   {
-    label: 'Autre projet',
-    title: 'Netscan',
-    coverLines: ['Net-', 'scan'],
-    topics: ['Nmap', 'Wireshark'],
+    label: 'Projet agents IA',
+    title: 'Skillforge',
+    coverLines: ['Skill-', 'forge'],
+    topics: ['Rust', 'MCP', 'Next.js'],
     art: 'path',
     colors: { cover: '#dfe7da', type: ink, spine: '#7f9a82' },
-    chapter: 'Sécurité réseau',
-    chapterTitle: 'Scanner réseau',
-    text: "Un scanner réseau qui s'appuie sur Nmap et Wireshark."
+    chapter: 'Agents IA',
+    chapterTitle: 'Un agent en environnement fermé',
+    text: "Une application de bureau qui n'ouvre à l'agent que les skills et les outils du mod choisi, sans voir ni identifiant ni clé."
   },
 ]
 
@@ -63,15 +64,16 @@ export function Hero() {
         ],
         right: [
           { label: 'Projets', href: '#projet-rust' },
-          { label: 'Parcours', href: '#parcours' }
+          { label: 'Parcours', href: '#parcours' },
+          ...(servicesVisibles ? [{ label: 'Services', href: '/services' }] : [])
         ]
       }}
       navCta={{ label: 'Contact', href: '#contact' }}
       name={{ first: 'Nagul', last: 'Anthony', full: profile.name }}
       intro={{
         roles: [],
-        headline: ['Agents IA,', 'modèles', 'et sécurité.'],
-        description: `Je mets des agents IA au travail dans votre équipe et je sécurise vos systèmes IA. Étudiant en B2 Cybersécurité à Ynov Lyon, je cherche un stage de 5 semaines.`
+        headline: ['IA locale,', 'agents', 'et sécurité'],
+        description: `J'installe des IA locales, je les entraîne sur vos données et je sécurise vos agents. Étudiant en B2 Cybersécurité à Ynov Lyon, je cherche un stage de 5 semaines.`
       }}
       portrait={{ src: '/anthony.webp', width: 1145, height: 1139, alt: "Portrait d'Anthony Nagul, pull noir zippé" }}
       books={books}

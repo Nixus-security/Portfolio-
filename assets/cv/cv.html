@@ -1,0 +1,152 @@
+<!doctype html>
+<!--
+  Source du CV (public/CV.pdf).
+  Régénérer : ouvrir ce fichier dans Chrome, Imprimer > Enregistrer au format PDF,
+  marges « Aucune », « Graphiques d'arrière-plan » coché. Le CV doit tenir sur 1 page.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CV Anthony Nagul</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=block">
+<style>
+  @page { size: 595.92pt 842.88pt; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { width: 595.92pt; height: 842.2pt; overflow: hidden; display: flex; font-family: Inter, sans-serif; color: #1c1c1c; }
+
+  /* Colonne de gauche */
+  aside { width: 198.8pt; height: 100%; background: #e4eadf; flex: none; }
+  .photo { display: block; width: 198.8pt; height: 210pt; object-fit: cover; background: #2f4a3a; }
+  .side { padding: 0 19.8pt; }
+  aside h2 { margin-top: 26pt; margin-bottom: 11pt; font-size: 9.4pt; line-height: 11pt; font-weight: 700; letter-spacing: 1.7pt; text-transform: uppercase; color: #2f4a3a; }
+  aside dt { font-size: 6.3pt; line-height: 9pt; font-weight: 600; letter-spacing: .7pt; text-transform: uppercase; color: #5f7a65; }
+  aside dd { font-size: 7.9pt; line-height: 10.5pt; margin-bottom: 6.4pt; }
+  aside ul { list-style: none; font-size: 7.9pt; line-height: 10.5pt; }
+  aside li { margin-bottom: 5.4pt; }
+  .skills li { position: relative; padding-left: 9.7pt; }
+  .skills li::before { content: ""; position: absolute; left: -.3pt; top: 4.6pt; width: 3.4pt; height: 3.4pt; border-radius: 50%; background: #4f7357; }
+
+  /* Colonne principale */
+  main { flex: 1; padding: 29pt 34.9pt 0 25.1pt; }
+  h1 { font-size: 29pt; line-height: 38pt; font-weight: 400; letter-spacing: -.4pt; }
+  h1 strong { font-weight: 700; color: #2f4a3a; text-transform: uppercase; }
+  .role { font-size: 12.2pt; line-height: 15pt; color: #4f7357; margin-top: 1pt; }
+  .intro { font-size: 8.9pt; line-height: 13.4pt; text-align: justify; margin-top: 13pt; padding-bottom: 15pt; border-bottom: .75pt solid #7f9a82; }
+  section h2 { font-size: 9.8pt; line-height: 12pt; font-weight: 700; letter-spacing: 1.9pt; text-transform: uppercase; color: #2f4a3a; text-align: right; margin: 17pt -1.9pt 12pt 0; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; font-size: 9.1pt; line-height: 12pt; color: #444; }
+  .head b { font-weight: 700; color: #24382c; }
+  .head small { font-size: 7.3pt; }
+  .link { font-size: 7.6pt; line-height: 11.5pt; font-weight: 600; color: #5f7a65; }
+  .item + .item { margin-top: 11pt; }
+  .item ul { list-style: none; margin-top: 3pt; font-size: 9pt; line-height: 12.8pt; }
+  .item li { position: relative; padding-left: 13.6pt; }
+  .item li + li { margin-top: 2pt; }
+  .item li::before { content: ""; position: absolute; left: 1.8pt; top: 5.2pt; width: 2.3pt; height: 2.3pt; border-radius: 50%; background: #4f7357; }
+  .school .link { font-weight: 400; font-style: italic; }
+</style>
+</head>
+<body>
+<aside>
+  <img class="photo" src="photo.png" alt="">
+  <div class="side">
+    <h2>Coordonnées</h2>
+    <dl>
+      <dt>Téléphone</dt><dd>06 67 69 09 72</dd>
+      <dt>E-mail</dt><dd>anthonynagul9@gmail.com</dd>
+      <dt>LinkedIn</dt><dd>linkedin.com/in/anthony-n-167767285</dd>
+      <dt>GitHub</dt><dd>github.com/Nixus-security</dd>
+      <dt>Localisation</dt><dd>Lyon · mobile dans toute la France</dd>
+      <dt>Permis</dt><dd>Permis B</dd>
+    </dl>
+
+    <h2>Compétences</h2>
+    <ul class="skills">
+      <li>Python, Rust, Go</li>
+      <li>HTML / CSS / JavaScript</li>
+      <li>FastAPI, React, MySQL</li>
+      <li>Machine learning appliqué</li>
+      <li>OpenCV, MediaPipe, dlib</li>
+      <li>Backtesting, API de courtiers</li>
+      <li>Nmap, Wireshark</li>
+      <li>Authentification biométrique</li>
+      <li>MCP, Claude Code (certifié)</li>
+      <li>Git, Linux, Docker, systemd</li>
+    </ul>
+
+    <h2>Langues</h2>
+    <ul>
+      <li><b>Français</b> — natif</li>
+      <li><b>Russe</b> — courant (C1)</li>
+      <li><b>Anglais</b> — B2</li>
+    </ul>
+  </div>
+</aside>
+
+<main>
+  <h1>Anthony <strong>Nagul</strong></h1>
+  <p class="role">Stage en cybersécurité appliquée à l'IA</p>
+  <p class="intro">Cherche un stage en cybersécurité appliquée à l'IA. Étudiant en B2 Cybersécurité &amp; Informatique à Ynov Campus Lyon, je construis des projets à la croisée de l'IA et de la sécurité : environnement fermé pour agents de code, reconnaissance faciale en temps réel avec verrouillage de session, trading algorithmique. Stage de 5 semaines, disponible en juillet 2027 ou fractionné en plusieurs périodes d'ici là (par exemple 2&nbsp;+&nbsp;3 semaines), partout en France.</p>
+
+  <section>
+    <h2>Projets IA / ML</h2>
+    <div class="item">
+      <p class="head"><span><b>Python contre Rust —</b> Machine learning from scratch</span><small>Rust · Python</small></p>
+      <p class="link">github.com/Nixus-security/Machine-learning</p>
+      <ul>
+        <li>Codé trois modèles (régression linéaire, descente de gradient, réseau de neurones) en Python (NumPy) et en Rust sans dépendance.</li>
+        <li>Obtenu en Rust un entraînement 4 à 120 fois plus rapide, avec des prédictions identiques.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <p class="head"><span><b>Skillforge —</b> Environnement fermé pour agents de code</span><small>Rust · Next.js</small></p>
+      <p class="link">github.com/Nixus-security/skillforge-releases</p>
+      <ul>
+        <li>Développé une application de bureau qui ne charge dans l'agent que les skills et les outils choisis (testé avec Claude Code).</li>
+        <li>Conçu l'application pour qu'elle ne voie ni identifiant ni clé.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <p class="head"><span><b>AlgoTrad —</b> Système de trading algorithmique</span><small>Python</small></p>
+      <p class="link">github.com/Nixus-security/AlgoTrad</p>
+      <ul>
+        <li>Conçu une architecture modulaire et backtesté les stratégies sur 2021-2025 (small/mid cap et crypto).</li>
+        <li>Intégré les API Alpaca et Interactive Brokers, déployé sur serveur avec systemd.</li>
+      </ul>
+    </div>
+    <div class="item">
+      <p class="head"><span><b>Reconnaissance faciale —</b> Verrouillage de sécurité</span><small>Python · OpenCV · dlib</small></p>
+      <p class="link">github.com/Nixus-security/reco-facial-detection</p>
+      <ul>
+        <li>Verrouillé le poste quand un visage inconnu est détecté, déverrouillage par visage autorisé ou mot de passe.</li>
+        <li>Intégré des modèles pré-entraînés (sans en entraîner), jusqu'à 5 visages en temps réel.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Autres projets</h2>
+    <div class="item">
+      <p class="head"><span><b>Cavemax —</b> Économie de tokens, open source</span><small>Node.js</small></p>
+      <p class="link">github.com/Nixus-security/Cavemax-Skills</p>
+      <ul><li>Publié un skill qui raccourcit les réponses des agents de code.</li></ul>
+    </div>
+    <div class="item">
+      <p class="head"><span><b>Projets scolaires</b></span><small>Ynov Campus Lyon</small></p>
+      <ul><li>Réalisé un forum en Go et une application de chat en Python.</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Formations</h2>
+    <div class="item school">
+      <p class="head"><b>Bachelor 2 Cybersécurité &amp; Informatique</b><small>2026 – 2027</small></p>
+      <p class="link">Ynov Campus Lyon</p>
+    </div>
+    <div class="item school">
+      <p class="head"><b>Bac Pro Métiers du commerce et de la vente</b><small>2021 – 2024</small></p>
+      <p class="link">Lycée Carrel</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

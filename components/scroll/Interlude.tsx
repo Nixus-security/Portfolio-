@@ -46,7 +46,7 @@ export function Interlude({ id }: { id: string }) {
       <div className="sticky top-0 h-svh overflow-hidden">
         <div className="mx-auto flex h-full max-w-6xl flex-col px-4 pt-16 sm:px-6 md:pt-20 interlude-pad">
           <div className="interlude-head max-w-xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-label">
+            <p className="text-sm font-semibold text-label">
               {def.index} · {def.label}
             </p>
             <p className="interlude-title mt-3 font-display text-[1.65rem] leading-tight font-extrabold tracking-tight text-foreground min-[400px]:text-3xl md:text-4xl lg:text-5xl">{def.title}</p>

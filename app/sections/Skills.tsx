@@ -117,16 +117,15 @@ export function Skills() {
     <section id="competences" aria-labelledby="competences-title" className="border-t border-border bg-sage">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
         <SectionTitle id="competences-title" label="Compétences">
-          Toute la pile, de l&apos;agent jusqu&apos;au réseau.
+          Toute la pile, de l&apos;agent jusqu&apos;au réseau
         </SectionTitle>
 
         <div
-          data-reveal
           className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_17rem] lg:grid-rows-[auto_repeat(5,auto)] lg:gap-x-4 lg:gap-y-3"
         >
           <div
             aria-hidden="true"
-            className={`${mono} hidden items-end gap-6 border border-transparent px-5 pb-1 text-xs uppercase tracking-[0.15em] text-label lg:grid lg:grid-cols-[3.5rem_minmax(0,15rem)_minmax(0,1fr)]`}
+            className={`${mono} hidden items-end gap-6 border border-transparent px-5 pb-1 text-xs text-label lg:grid lg:grid-cols-[3.5rem_minmax(0,15rem)_minmax(0,1fr)]`}
           >
             <span>Couche</span>
             <span>Rôle</span>
@@ -188,9 +187,9 @@ export function Skills() {
           </div>
         </div>
 
-        <div data-reveal className="mt-16 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="mt-16 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="min-w-0">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-foreground">Langues</h3>
+            <h3 className="text-sm font-semibold text-foreground">Langues</h3>
             <dl className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
               {skills.languages.map((l) => (
                 <div key={l.name} className="min-w-0 rounded-card border border-sage-strong bg-surface p-3 sm:p-4">
@@ -201,7 +200,7 @@ export function Skills() {
             </dl>
           </div>
           <div className="min-w-0">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-foreground">Savoir-être</h3>
+            <h3 className="text-sm font-semibold text-foreground">Savoir-être</h3>
             <p className="mt-4 text-muted-foreground">
               {skills.soft.join(", ")}. Des qualités travaillées dans la vente et l&apos;accueil, avant la cybersécurité.
             </p>

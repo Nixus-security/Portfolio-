@@ -28,7 +28,7 @@ export function Parcours() {
       <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionTitle id="parcours-title" label="Parcours">
-            Du commerce à la cybersécurité.
+            Du commerce à la cybersécurité
           </SectionTitle>
           <p className="-mt-6 max-w-sm text-muted-foreground">
             Un bac pro vente, des jobs au contact des clients, puis un bachelor en cybersécurité à Ynov Lyon.

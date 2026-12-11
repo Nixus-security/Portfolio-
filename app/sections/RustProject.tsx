@@ -13,7 +13,7 @@ export function RustProject() {
       </SectionTitle>
 
       <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <div data-reveal className="min-w-0">
+        <div className="min-w-0">
           <p className="text-lg leading-relaxed text-muted-foreground">{rustProject.intro}</p>
           <p className="mt-4 leading-relaxed text-muted-foreground">{rustProject.extras}</p>
           <div className="mt-6 flex flex-wrap gap-2">
@@ -26,8 +26,8 @@ export function RustProject() {
           </TextLink>
         </div>
 
-        <figure data-reveal style={{ "--d": "150ms" } as React.CSSProperties} className="min-w-0 rounded-card bg-sage p-6 md:p-8">
-          <figcaption className="text-sm font-semibold uppercase tracking-[0.15em] text-foreground">
+        <figure className="min-w-0 rounded-card bg-sage p-6 md:p-8">
+          <figcaption className="text-sm font-semibold text-foreground">
             Temps d&apos;entraînement, Python contre Rust
           </figcaption>
           <ul className="mt-6 space-y-8">
@@ -35,7 +35,7 @@ export function RustProject() {
               <li key={b.model}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                   <p className="font-display text-lg font-bold text-foreground">{b.model}</p>
-                  <p className="font-display text-2xl font-extrabold text-accent">{b.speedup}</p>
+                  <p className="font-display text-2xl font-extrabold tabular-nums text-accent">{b.speedup}</p>
                 </div>
                 <div className="mt-3 space-y-2">
                   {[
@@ -62,7 +62,7 @@ export function RustProject() {
         </figure>
       </div>
 
-      <div data-reveal className="mt-12 border-t border-border pt-8">
+      <div className="mt-12 border-t border-border pt-8">
         <h3 className="font-display text-xl font-bold text-foreground">Comment Rust va plus vite</h3>
         <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">{rustProject.techniques.join(" ")}</p>
       </div>

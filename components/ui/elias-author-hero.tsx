@@ -4,7 +4,7 @@
  * 21st.dev · Elias author hero, adapté : palette du CV (sauge et vert forêt), Heroicons, textes FR,
  * nom « NAGUL / ANTHONY » recalé sur les métriques d'Inter 900, portrait au format du détourage.
  *
- * Polices : --font-inter (900), --font-dm-sans, --font-plex-mono, chargées par next/font dans le layout.
+ * Polices : --font-manrope (800), --font-dm-sans, --font-plex-mono, chargées par next/font dans le layout.
  */
 
 import { createContext, Fragment, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
@@ -472,7 +472,7 @@ const InkCursor = () => {
           transition={{ duration: 0.35, ease: EASE }}
         />
         <m.div
-          className='bg-ea-accent text-ea-page absolute grid place-items-center rounded-full text-[11px] font-medium tracking-[0.18em] uppercase'
+          className='bg-ea-accent text-ea-page absolute grid place-items-center rounded-full text-xs font-medium'
           style={{ width: disc, height: disc, left: -disc / 2, top: -disc / 2 }}
           initial={{ transform: 'scale(0)', opacity: 0 }}
           animate={mode === 'read' ? { transform: 'scale(1)', opacity: 1 } : { transform: 'scale(0)', opacity: 0 }}
@@ -584,7 +584,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
       </div>
 
       <div className='pointer-events-none absolute inset-0 flex items-center justify-center'>
-        <svg viewBox='0 23 1000 414' className='ea-splash-name font-ea-display font-black'>
+        <svg viewBox='0 23 1000 414' className='ea-splash-name font-ea-display font-extrabold'>
           <defs>
             <clipPath id={wipeId}>
               <m.rect
@@ -651,7 +651,7 @@ const NavLink = ({ label, href, active = false, step }: NavLinkProps) => {
         href={href}
         aria-current={active ? 'page' : undefined}
         className={cn(
-          'ea-nav-link ea-focus inline-flex min-h-11 items-center gap-2 font-medium uppercase',
+          'ea-nav-link ea-focus inline-flex min-h-11 items-center gap-2 font-medium',
           active ? 'text-ea-accent' : 'text-ea-ink'
         )}
       >
@@ -675,7 +675,7 @@ const HeroNavbar = () => {
       <nav aria-label='Navigation principale' className='ea-nav'>
         <a
           href={BRAND.href}
-          className='ea-nav-logo ea-focus font-ea-display text-ea-accent inline-flex min-h-11 items-center leading-none font-black tracking-[-0.045em] uppercase'
+          className='ea-nav-logo ea-focus font-ea-display text-ea-accent inline-flex min-h-11 items-center leading-none font-extrabold tracking-[-0.045em] uppercase'
         >
           <span className='block overflow-y-clip'>
             <m.span
@@ -1422,7 +1422,7 @@ const HeroSection = () => {
           <m.div ref={canvasRef} className='ea-canvas' style={spotStyle}>
             <div className='ea-figure'>
               <div className='ea-layer ea-layer-name ea-layer-base'>
-                <h1 className='ea-name font-ea-display font-black uppercase'>
+                <h1 className='ea-name font-ea-display font-extrabold uppercase'>
                   <span className='sr-only'>{fullName}</span>
 
                   <m.span className='ea-name-first text-ea-accent' style={{ x: firstX, y: firstY }}>
@@ -1436,7 +1436,7 @@ const HeroSection = () => {
 
               {spotActive && (
                 <div aria-hidden className='ea-layer ea-layer-name ea-layer-ink'>
-                  <div className='ea-name font-ea-display font-black uppercase'>
+                  <div className='ea-name font-ea-display font-extrabold uppercase'>
                     <m.span className='ea-name-first ea-ink-first' style={{ x: firstX, y: firstY }}>
                       {NAME.first}
                     </m.span>
@@ -1512,7 +1512,7 @@ const BLOCK_CSS = `[data-slot='elias'],
   --color-ea-paper: #e4eadf;
   --color-ea-sage: #b8d4bc;
 
-  --font-ea-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-ea-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-ea-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --font-ea-mono: var(--font-plex-mono), ui-monospace, 'Courier New', monospace;
 }
@@ -1610,6 +1610,13 @@ const BLOCK_CSS = `[data-slot='elias'],
   }
 }
 
+/* Avec un cinquième lien (Services), « Accueil » s'efface aussi sous 640px pour que les quatre autres tiennent sur une ligne */
+@media (max-width: 639px) {
+  .ea-nav:has(.ea-nav-right > li:nth-child(3)) .ea-nav-left > li:first-child {
+    display: none;
+  }
+}
+
 @media (max-width: 1023px) {
   .ea-nav-cta .ea-cta {
     gap: 0;
@@ -1655,7 +1662,7 @@ const BLOCK_CSS = `[data-slot='elias'],
 
 .ea-nav-link {
   font-size: clamp(12px, 3.4vw, 13px);
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
 }
 
 .ea-nav-link[aria-current='page']::before {
@@ -1721,10 +1728,8 @@ const BLOCK_CSS = `[data-slot='elias'],
     align-items: center;
     gap: 8px;
     color: var(--color-ea-muted);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
     white-space: nowrap;
   }
 
@@ -1743,7 +1748,6 @@ const BLOCK_CSS = `[data-slot='elias'],
     inset: 0;
     border-radius: 50%;
     background: var(--color-ea-accent);
-    animation: ea-breathe 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   }
 }
 
@@ -1758,12 +1762,10 @@ const BLOCK_CSS = `[data-slot='elias'],
   padding-inline: 20px 5px;
   overflow: hidden;
   border: 1px solid rgb(28 42 34 / 0.45);
-  border-radius: 999px;
+  border-radius: 6px;
   color: var(--color-ea-ink);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   white-space: nowrap;
   transition:
     color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
@@ -1792,7 +1794,7 @@ const BLOCK_CSS = `[data-slot='elias'],
   width: var(--ea-cta-mark);
   height: var(--ea-cta-mark);
   overflow: hidden;
-  border-radius: 50%;
+  border-radius: 4px;
   background: var(--color-ea-accent);
   color: var(--color-ea-page);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2008,10 +2010,8 @@ const BLOCK_CSS = `[data-slot='elias'],
 .ea-letter-eyebrow {
   padding-right: 64px;
   color: var(--color-ea-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
 }
 
 .ea-letter-stamp {
@@ -2090,10 +2090,8 @@ const BLOCK_CSS = `[data-slot='elias'],
 .ea-letter-meta {
   margin-top: auto;
   color: var(--color-ea-muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 
 .ea-letter-envelope-view {

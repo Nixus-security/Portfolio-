@@ -7,14 +7,13 @@ export function MLProjects() {
   return (
     <section id="projets-ia" aria-labelledby="projets-ia-title" className="border-t border-border bg-surface">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
-        <SectionTitle id="projets-ia-title" label="Autres projets ML / IA">
-          Du modèle à l&apos;outil qui tourne sur un serveur.
+        <SectionTitle id="projets-ia-title" label="Projets agents et ML">
+          De l&apos;agent au modèle, des outils qui tournent
         </SectionTitle>
 
         <div className="space-y-16">
           {aiProjects.map((p, i) => (
             <article
-              data-reveal
               key={p.title}
               className={`grid gap-8 border-t border-border pt-10 lg:gap-16 ${
                 i % 2 ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]" : "lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]"

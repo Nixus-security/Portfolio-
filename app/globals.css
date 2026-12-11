@@ -98,6 +98,39 @@ img {
     opacity: 1;
     transform: none;
   }
+
+  /* Trait qui se dessine de gauche à droite (bandeau de chiffres). */
+  [data-reveal="rule"] {
+    opacity: 1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition-duration: 1.2s;
+  }
+
+  /* Grille d'essais : les cases pleines se remplissent une à une. */
+  [data-reveal="cells"] {
+    opacity: 1;
+    transform: none;
+  }
+  [data-reveal="cells"] .cell-on {
+    transform: scale(0);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i, 0) * 45ms + 250ms);
+  }
+  [data-reveal="cells"].is-in .cell-on {
+    transform: none;
+  }
+
+  /* Résultat du calculateur : confirme chaque changement de valeur. */
+  .num-pop {
+    animation: num-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes num-pop {
+    from {
+      opacity: 0.35;
+      transform: translateY(6px);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -124,3 +157,4 @@ img {
     max-width: 22rem;
   }
 }
+

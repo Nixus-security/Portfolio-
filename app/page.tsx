@@ -8,7 +8,6 @@ import { Parcours } from "./sections/Parcours";
 import { Contact } from "./sections/Contact";
 import { Interlude } from "@/components/scroll/Interlude";
 import { StageLoader } from "@/components/scroll/StageLoader";
-import { RevealObserver } from "@/components/scroll/RevealObserver";
 import { SmoothScroll } from "@/components/scroll/SmoothScroll";
 import { AutoTour } from "@/components/scroll/AutoTour";
 import { profile } from "./data";
@@ -23,7 +22,6 @@ export default function Home() {
         Aller au contenu
       </a>
       <StageLoader />
-      <RevealObserver />
       <SmoothScroll />
       <AutoTour />
       <main id="contenu" className="relative z-10">

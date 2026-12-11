@@ -17,12 +17,6 @@ export const profile = {
 
 export const otherProjects = [
   {
-    title: "Netscan",
-    description: "Scanner réseau s'appuyant sur Nmap et Wireshark.",
-    stack: ["Nmap", "Wireshark"],
-    github: "https://github.com/Nixus-security",
-  },
-  {
     title: "Forum en Go",
     description: "Forum web développé en Go (projet Ynov Campus Lyon).",
     stack: ["Go", "SQLite"],
@@ -52,6 +46,32 @@ export type AIProject = {
 };
 
 export const aiProjects: AIProject[] = [
+  {
+    title: "Skillforge",
+    subtitle: "Environnement fermé pour agents de code",
+    description:
+      "Une application de bureau qui ouvre un agent de code dans un environnement fermé : seuls les skills et les outils du mod choisi y sont chargés. Une boutique web de skills l'accompagne.",
+    points: [
+      "Skills, hooks et serveurs MCP globaux tenus à l'écart (testé avec Claude Code)",
+      "L'application ne voit ni identifiant ni clé",
+      "Cœur en Rust, boutique en Next.js avec paiement Stripe",
+    ],
+    stack: ["Rust", "Next.js", "TypeScript", "MCP"],
+    github: "https://github.com/Nixus-security/skillforge-releases",
+  },
+  {
+    title: "Cavemax",
+    subtitle: "Économie de tokens, open source",
+    description:
+      "Un skill qui raccourcit les réponses des agents de code pour consommer moins de tokens, sans toucher à ce qui compte : code, chemins, messages d'erreur et avertissements de sécurité.",
+    points: [
+      "Claude Code, Cursor, Gemini CLI et Codex",
+      "Cinq niveaux de compression",
+      "Scripts Node.js sans dépendance, licence MIT",
+    ],
+    stack: ["Node.js", "Skills", "Hooks"],
+    github: "https://github.com/Nixus-security/Cavemax-Skills",
+  },
   {
     title: "AlgoTrad",
     subtitle: "Trading algorithmique",
@@ -145,6 +165,14 @@ export const education = [
 
 export const aiExpertise = [
   {
+    title: "Une IA qui tourne chez vous",
+    text: "J'installe un modèle open source sur vos machines, entreprise ou particulier. 0 € par requête, aucun abonnement, et vos documents ne partent chez aucun fournisseur d'IA.",
+  },
+  {
+    title: "Un modèle entraîné pour votre tâche",
+    text: "Je l'entraîne sur vos exemples pour une tâche précise, puis je mesure ses scores sur des données qu'il n'a jamais vues. Le modèle vous appartient.",
+  },
+  {
     title: "Un agent adapté à votre équipe",
     text: "Certifié Claude Code, je configure skills, hooks, sous-agents et serveurs MCP pour que l'agent suive vos projets et vos règles.",
   },
@@ -163,10 +191,6 @@ export const aiExpertise = [
   {
     title: "Une facture IA surveillée",
     text: "Pour limiter les tokens consommés : contexte minimal et ciblé, sous-agents pour les recherches longues, sorties compressées.",
-  },
-  {
-    title: "Le modèle adapté à votre besoin",
-    text: "Je choisis, entraîne ou conçois le modèle qui répond au problème, de la régression linéaire au réseau de neurones codé à la main.",
   },
 ];
 

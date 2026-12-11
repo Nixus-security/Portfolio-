@@ -94,7 +94,7 @@ export function AutoTour() {
       <button
         type="button"
         onClick={() => stop("idle")}
-        className={`fixed right-4 bottom-4 z-50 inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface px-4 text-sm font-semibold text-foreground shadow-md transition hover:bg-sage active:bg-sage-strong sm:right-6 sm:bottom-6 ${focusRing}`}
+        className={`fixed right-4 bottom-4 z-50 inline-flex min-h-11 items-center gap-2 rounded-md border border-border bg-surface px-4 text-sm font-semibold text-foreground shadow-md transition-colors hover:bg-sage active:bg-sage-strong sm:right-6 sm:bottom-6 ${focusRing}`}
       >
         <StopIcon className="size-4" aria-hidden="true" /> Arrêter la visite
       </button>
@@ -107,7 +107,7 @@ export function AutoTour() {
         <button
           type="button"
           onClick={start}
-          className={`pointer-events-auto inline-flex min-h-12 items-center gap-2 rounded-full bg-accent px-6 text-base font-semibold text-white shadow-lg transition hover:-translate-y-px hover:bg-accent-hover hover:shadow-xl active:translate-y-0 active:bg-accent-active ${focusRing}`}
+          className={`pointer-events-auto inline-flex min-h-12 items-center gap-2 rounded-md bg-accent px-6 text-base font-semibold text-white shadow-lg transition-[background-color,transform,box-shadow] hover:-translate-y-px hover:bg-accent-hover hover:shadow-xl active:translate-y-0 active:bg-accent-active ${focusRing}`}
         >
           <PlayIcon className="size-5" aria-hidden="true" /> Commencez l&apos;expérience
         </button>

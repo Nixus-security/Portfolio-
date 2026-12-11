@@ -7,12 +7,12 @@ export function OtherProjects() {
   return (
     <section id="projets" aria-labelledby="projets-title" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
       <SectionTitle id="projets-title" label="Autres projets">
-        Réseau, LLM et projets d&apos;école.
+        LLM et projets d&apos;école
       </SectionTitle>
 
       <ul className="divide-y divide-border border-y border-border">
-        {otherProjects.map((p, i) => (
-          <li key={p.title} data-reveal style={{ "--d": `${i * 90}ms` } as React.CSSProperties} className="grid gap-3 py-6 md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_auto] md:items-center md:gap-8">
+        {otherProjects.map((p) => (
+          <li key={p.title} className="grid gap-3 py-6 md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)_auto] md:items-center md:gap-8">
             <h3 className="font-display text-lg font-bold text-foreground">{p.title}</h3>
             <div className="min-w-0">
               <p className="text-muted-foreground">{p.description}</p>

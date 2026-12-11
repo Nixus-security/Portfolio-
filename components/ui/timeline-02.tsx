@@ -18,7 +18,7 @@ export default function Timeline({ entries }: { entries: TimelineEntry[] }) {
       <ol>
 
       {entries.map(({ company, description, period, technologies, title, icon: Icon }) => (
-        <li data-reveal className="relative pb-12 pl-10 last:pb-0" key={`${title}-${period}`}>
+        <li className="relative pb-12 pl-10 last:pb-0" key={`${title}-${period}`}>
           <div className="absolute left-px flex size-9 -translate-x-1/2 items-center justify-center rounded-full border border-border bg-background">
             <Icon className="size-5 text-accent" aria-hidden="true" />
           </div>
