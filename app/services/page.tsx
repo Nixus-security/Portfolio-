@@ -12,7 +12,7 @@ import { SERVICES_PUBLIES, demoSecurite, servicesVisibles } from "./config";
 export const metadata: Metadata = {
   title: "IA locale et agents IA sur mesure | Anthony Nagul",
   description:
-    "IA installée sur vos machines, entraînée sur vos données : 0 € par requête, aucune donnée envoyée. Pour entreprises et particuliers, Lyon et à distance.",
+    "IA installée sur vos machines, entraînée sur vos données : 0 € par requête, aucune donnée envoyée. Pour les entreprises, à Lyon et à distance.",
   alternates: { canonical: "/services" },
   robots: { index: SERVICES_PUBLIES, follow: SERVICES_PUBLIES },
 };
@@ -31,7 +31,7 @@ type Offre = {
 const offres: Offre[] = [
   {
     nom: "IA locale installée chez vous",
-    duree: "Entreprises et particuliers",
+    duree: "Sur votre poste ou votre serveur",
     prix: "Sur devis",
     precision: "Prix fixé après le diagnostic, selon votre matériel et vos documents.",
     livrable:
@@ -416,6 +416,7 @@ export default function Services() {
           </p>
           <p className="flex flex-wrap items-center gap-x-4">
             <TextLink href="/mentions-legales">Mentions légales</TextLink>
+            <TextLink href="/cgv">Conditions générales de vente</TextLink>
             <TextLink href="/">Portfolio et stage de juillet 2027</TextLink>
           </p>
         </div>

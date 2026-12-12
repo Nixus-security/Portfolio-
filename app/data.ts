@@ -166,7 +166,7 @@ export const education = [
 export const aiExpertise = [
   {
     title: "Une IA qui tourne chez vous",
-    text: "J'installe un modèle open source sur vos machines, entreprise ou particulier. 0 € par requête, aucun abonnement, et vos documents ne partent chez aucun fournisseur d'IA.",
+    text: "J'installe un modèle open source sur les machines de votre entreprise. 0 € par requête, aucun abonnement, et vos documents ne partent chez aucun fournisseur d'IA.",
   },
   {
     title: "Un modèle entraîné pour votre tâche",

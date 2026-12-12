@@ -11,6 +11,8 @@ import { StageLoader } from "@/components/scroll/StageLoader";
 import { SmoothScroll } from "@/components/scroll/SmoothScroll";
 import { AutoTour } from "@/components/scroll/AutoTour";
 import { profile } from "./data";
+import { TextLink } from "./sections/ui";
+import { servicesVisibles } from "./services/config";
 
 export default function Home() {
   return (
@@ -44,7 +46,10 @@ export default function Home() {
       <footer className="relative z-10 border-t border-border bg-background">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted-foreground sm:flex-row sm:justify-between sm:px-6">
           <p>© {new Date().getFullYear()} {profile.name}, Lyon</p>
-          <p>Aucun cookie, aucun traceur.</p>
+          <p className="flex flex-wrap items-center gap-x-4">
+            <span>Aucun cookie, aucun traceur.</span>
+            {servicesVisibles && <TextLink href="/mentions-legales">Mentions légales</TextLink>}
+          </p>
         </div>
       </footer>
     </>

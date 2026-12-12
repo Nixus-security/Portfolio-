@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TextLink } from "../sections/ui";
 import { profile } from "../data";
-import { SERVICES_PUBLIES, servicesVisibles } from "../services/config";
+import { ADRESSE_PRO, SERVICES_PUBLIES, servicesVisibles } from "../services/config";
 
 export const metadata: Metadata = {
   title: "Mentions légales | Anthony Nagul",
@@ -36,7 +36,7 @@ export default function MentionsLegales() {
       <p className={p}>
         {profile.name}, entrepreneur individuel (EI), micro-entrepreneur.
         <br />
-        Adresse : <AFaire>adresse de l&apos;entreprise ou de domiciliation</AFaire>
+        Adresse : {ADRESSE_PRO || <AFaire>adresse de l&apos;entreprise</AFaire>}
         <br />
         SIREN : 133 991 836, SIRET : 133 991 836 00015
         <br />
@@ -52,15 +52,13 @@ export default function MentionsLegales() {
 
       <h2 className={h2}>Hébergeur</h2>
       <p className={p}>
-        <AFaire>nom, adresse et téléphone de l&apos;hébergeur du site (vérifier sur son site officiel)</AFaire>
+        Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis. Site : netlify.com
       </p>
 
-      <h2 className={h2}>Clients et litiges</h2>
+      <h2 className={h2}>Clients</h2>
       <p className={p}>
-        Assurance responsabilité civile professionnelle : <AFaire>assureur et zone couverte, si une assurance est souscrite</AFaire>
-      </p>
-      <p className={p}>
-        Médiateur de la consommation : <AFaire>nom et site du médiateur, obligatoire seulement si vous vendez à des particuliers</AFaire>
+        Les prestations sont réservées aux professionnels : entreprises, associations et collectivités. Elles sont régies
+        par les <TextLink href="/cgv">conditions générales de vente</TextLink>.
       </p>
 
       <h2 className={h2}>Données personnelles</h2>
@@ -70,7 +68,8 @@ export default function MentionsLegales() {
         écrivant à {profile.email}.
       </p>
       <p className={p}>
-        Durée de conservation : <AFaire>durée de conservation des échanges et des devis</AFaire>
+        Les échanges par e-mail sont conservés 3 ans après notre dernier contact. Les devis et les factures sont conservés
+        10 ans, comme l&apos;impose la loi.
       </p>
 
       <p className="mt-12">
