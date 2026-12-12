@@ -52,7 +52,7 @@ export default function MentionsLegales() {
 
       <h2 className={h2}>Hébergeur</h2>
       <p className={p}>
-        Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis. Site : netlify.com
+        Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Site : vercel.com
       </p>
 
       <h2 className={h2}>Clients</h2>
